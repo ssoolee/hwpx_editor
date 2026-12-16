@@ -23,7 +23,10 @@ hwp·hwpx 문서를 웹 브라우저에서 열어 고치고 hwpx로 저장하는
 - 문단: `Ctrl+Shift+M`/`L`/`R`/`C` 정렬, `Alt+Shift+Z`/`A` 줄 간격 넓게/좁게
 - 편집: `Ctrl+Shift+Z` 다시 실행, `Ctrl+Y` 한 줄 지우기, `Alt+C` 모양 복사, `Ctrl+F` 찾기, `Ctrl+H` 찾아 바꾸기, `Ctrl+L` 다시 찾기
 
-`Ctrl+N`과 `Ctrl+Shift+T`는 브라우저가 먼저 쓰므로 `Alt`를 더해 누릅니다(예: 표 만들기 `Ctrl+Alt+N, T`).
+편집기가 열려 있는 동안 새로 고침(`F5`), 즐겨찾기(`Ctrl+D`) 같은 브라우저 단축키는 동작하지 않습니다. 다만 일반 탭의 `Ctrl+N`·`Ctrl+T`·`Ctrl+W`와 여기에 `Shift`를 더한 키는 웹 페이지가 막을 수 없습니다. 다음 중 하나를 쓰세요.
+
+- 전체 화면(`F11`) 또는 **앱 설치**로 만든 앱 창에서 실행: 이 키들도 편집기로 들어옵니다(Chrome, Edge).
+- 일반 탭에서는 `Alt`를 더해 누르기: 표 만들기 `Ctrl+Alt+N, T`
 
 ## 개인정보
 
@@ -34,6 +37,7 @@ hwp·hwpx 문서를 웹 브라우저에서 열어 고치고 hwpx로 저장하는
 | 경로 | 내용 |
 | --- | --- |
 | `public/index.html` | 편집기 전체(단일 HTML 파일). 내려받아 바로 열어도 됩니다. |
+| `public/manifest.webmanifest`, `public/icon-*.png` | 앱 설치 정보와 아이콘 |
 | `firebase.json` | Firebase Hosting 설정 |
 | `licenses/` | 내장 라이브러리의 라이선스 |
 

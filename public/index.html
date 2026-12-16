@@ -28,6 +28,7 @@ button,select,input{font:inherit;color:inherit}
 .grp{display:flex;gap:3px;align-items:center}
 .grp+.grp{padding-left:10px;border-left:1px solid var(--line)}
 .tb{height:32px;min-width:32px;padding:0 9px;border:1px solid transparent;border-radius:6px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.tb[hidden]{display:none}
 .tb:hover{background:var(--press)}
 .tb[aria-pressed="true"]{background:var(--press);border-color:var(--accent)}
 .tb.main{background:var(--accent);color:var(--accent-ink);font-weight:600;padding:0 14px}
@@ -92,6 +93,8 @@ button,select,input{font:inherit;color:inherit}
   <div class="grp">
     <select class="fld" id="zoom" title="화면 배율" aria-label="화면 배율"><option value="page">쪽 맞춤</option><option value="fit">폭 맞춤</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select>
     <button class="tb" id="bFind" type="button" title="찾기 (Ctrl+F), 찾아 바꾸기 (Ctrl+H)">찾기</button>
+    <button class="tb" id="bFull" type="button" title="전체 화면 (F11): 브라우저 단축키와 겹치지 않습니다" aria-pressed="false">전체 화면</button>
+    <button class="tb" id="bApp" type="button" title="앱으로 설치: 브라우저 단축키와 겹치지 않는 별도 창에서 실행합니다" hidden>앱 설치</button>
     <button class="tb" id="bKeys" type="button" title="단축키 보기 (F1)">단축키</button>
   </div>
 </div>
@@ -111,7 +114,7 @@ button,select,input{font:inherit;color:inherit}
 </style>
 <div id="chord" tabindex="-1" role="status"></div>
 <dialog id="keys" aria-label="단축키"><header><h2>단축키 (한글 2024 기준)</h2><button class="tb" id="keysX" type="button">닫기</button></header>
-<p>쉼표는 앞의 키를 눌렀다 뗀 뒤 다음 키를 누르라는 뜻입니다. 브라우저 탭에서는 Ctrl+N, Ctrl+T, Ctrl+Shift+T, Ctrl+Shift+W를 브라우저가 먼저 쓰므로 함께 적힌 다른 키를 쓰세요.</p>
+<p>쉼표는 앞의 키를 눌렀다 뗀 뒤 다음 키를 누르라는 뜻입니다. 편집기에서는 새로 고침, 인쇄, 즐겨찾기 같은 브라우저 단축키가 동작하지 않습니다. 다만 일반 탭의 Ctrl+N, Ctrl+T, Ctrl+W와 여기에 Shift를 더한 키는 브라우저가 먼저 가져가므로, 함께 적힌 다른 키를 쓰거나 전체 화면(F11) 또는 설치한 앱에서 쓰세요.</p>
 <div id="keyList"></div></dialog>
 <style>
 #find{display:none;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:7px 12px;background:var(--surface);border-bottom:1px solid var(--line);font-size:13px}
@@ -1821,6 +1824,7 @@ const KEYS = [
   ['줄 지우기', ['Ctrl+BackSpace', 'Alt+Delete,↓'], inCell(() => tableCmd('rowDel'))], ['칸 지우기', ['Alt+Delete,→'], () => tableCmd('colDel')],
   ['왼쪽 셀로', ['Alt+←'], () => cmdCell(0, -1)], ['오른쪽 셀로', ['Alt+→'], () => cmdCell(0, 1)], ['위쪽 셀로', ['Alt+↑'], () => cmdCell(-1, 0)], ['아래쪽 셀로', ['Alt+↓'], () => cmdCell(1, 0)],
   ['보기'],
+  ['전체 화면', ['F11', 'Ctrl+G,Z'], () => { toggleFull(); }, 'g'],
   ['쪽 맞춤', ['Ctrl+G,P'], () => setZoom('page')], ['폭 맞춤', ['Ctrl+G,W'], () => setZoom('fit')], ['100%', ['Ctrl+G,Q'], () => setZoom('1')],
   ['화면 확대', ['Shift+Num+'], () => zoomStep(1)], ['화면 축소', ['Shift+Num-'], () => zoomStep(-1)]
 ];
@@ -1876,6 +1880,44 @@ document.addEventListener('keydown', e => {
   }
   if (go() !== false) e.preventDefault();
 });
+
+/* ---------- 브라우저 단축키 막기 ---------- */
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+const NATIVE = /^(C|X|V|A|Insert|←|→|↑|↓|Home|End|BackSpace|Delete|Space)$/, NATIVE_SHIFT = /^(V|←|→|↑|↓|Home|End)$/;   // 복사·붙이기·커서 이동은 그대로 둔다
+function isBrowserKey(e) {
+  if (!e.code || (e.getModifierState && e.getModifierState('AltGraph'))) return false;
+  const ctrl = e.ctrlKey || e.metaKey, k = codeName(e);
+  if (e.key === 'Alt') return e.code === 'AltLeft' && !IS_MAC;                       // Alt만 눌렀다 떼면 브라우저 메뉴로 초점이 옮겨 간다
+  if (/^(Control|Shift|Meta|OS)/.test(e.key) || /^(Control|Shift|Meta|Alt)/.test(e.code)) return false;
+  if (/^F\d+$/.test(k)) return !(e.altKey && k === 'F4') && !(e.shiftKey && k === 'F10');   // 창 닫기와 바로 가기 메뉴는 운영체제 몫
+  if (ctrl && !e.altKey) {
+    if (e.target.matches && e.target.matches('input') && /^(Z|Y)$/.test(k)) return false;
+    return !(e.shiftKey ? NATIVE_SHIFT : NATIVE).test(k);
+  }
+  if (ctrl) return true;
+  return e.altKey && !IS_MAC && !/^(Space|Tab|Escape|Numpad)/.test(e.code);
+}
+const blockKey = e => { if (!e.defaultPrevented && isBrowserKey(e)) e.preventDefault(); };
+window.addEventListener('keydown', blockKey);
+window.addEventListener('keyup', e => { if (e.key === 'Alt') blockKey(e); });
+
+// Ctrl+N·T·W는 일반 탭에서 브라우저가 먼저 가져간다. 전체 화면이나 설치한 앱 창에서는 편집기로 들어온다.
+async function toggleFull() {
+  const r = savedRange && inHost(savedRange.startContainer) ? savedRange.cloneRange() : null;
+  try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+  catch (e) { setMsg('이 화면에서는 전체 화면을 쓸 수 없습니다.', true); return; }
+  if (r) refocus(r);
+}
+document.addEventListener('fullscreenchange', () => {
+  const on = !!document.fullscreenElement; press($('bFull'), on);
+  setMsg(on ? '전체 화면: Ctrl+N, Ctrl+T, Ctrl+W도 편집기에서 처리합니다. 끝내려면 F11 또는 Esc를 누르세요.' : '전체 화면을 끝냈습니다.');
+});
+$('bFull').onclick = toggleFull; $('bFull').hidden = !document.fullscreenEnabled;
+let installer = null;
+if (location.protocol === 'https:' && !window.claude) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; $('bApp').hidden = false; });
+window.addEventListener('appinstalled', () => { installer = null; $('bApp').hidden = true; setMsg('앱을 설치했습니다. 앱 창에서는 브라우저 단축키와 겹치지 않습니다.'); });
+$('bApp').onclick = async () => { if (!installer) return; const p = installer; installer = null; $('bApp').hidden = true; await p.prompt(); };
 
 let dragN = 0;
 window.addEventListener('dragenter', e => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) { dragN++; desk.classList.add('drag'); e.preventDefault(); } });
