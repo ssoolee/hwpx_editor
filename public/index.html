@@ -46,16 +46,16 @@ button,select,input{font:inherit;color:inherit}
 </style>
 <div id="bar" role="toolbar" aria-label="편집 도구">
   <div class="grp">
-    <button class="tb" id="bNew" type="button" title="새 문서">새 문서</button>
-    <button class="tb" id="bOpen" type="button" title="hwp·hwpx 파일 열기 (Ctrl+O)">열기</button>
-    <button class="tb main" id="bSave" type="button" title="hwpx로 저장 (Ctrl+S)">저장</button>
-    <button class="tb" id="bPrint" type="button" title="인쇄" hidden>인쇄</button>
+    <button class="tb" id="bNew" type="button" title="새 문서 (Alt+N)">새 문서</button>
+    <button class="tb" id="bOpen" type="button" title="hwp·hwpx 파일 열기 (Alt+O)">열기</button>
+    <button class="tb main" id="bSave" type="button" title="hwpx로 저장 (Alt+S, Ctrl+S)">저장</button>
+    <button class="tb" id="bPrint" type="button" title="인쇄 (Alt+P)" hidden>인쇄</button>
     <input id="file" type="file" accept=".hwp,.hwpx" hidden>
     <input id="imgfile" type="file" accept="image/png,image/jpeg,image/gif,image/bmp" hidden>
   </div>
   <div class="grp">
     <button class="tb" id="bUndo" type="button" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"><svg viewBox="0 0 16 16"><path d="M5 3 2 6l3 3M2 6h7a4 4 0 0 1 0 8H6"/></svg></button>
-    <button class="tb" id="bRedo" type="button" title="다시 실행 (Ctrl+Y)" aria-label="다시 실행"><svg viewBox="0 0 16 16"><path d="m11 3 3 3-3 3M14 6H7a4 4 0 0 0 0 8h3"/></svg></button>
+    <button class="tb" id="bRedo" type="button" title="다시 실행 (Ctrl+Shift+Z)" aria-label="다시 실행"><svg viewBox="0 0 16 16"><path d="m11 3 3 3-3 3M14 6H7a4 4 0 0 0 0 8h3"/></svg></button>
   </div>
   <div class="grp">
     <select class="fld" id="font" title="글꼴" aria-label="글꼴"></select>
@@ -72,27 +72,46 @@ button,select,input{font:inherit;color:inherit}
     <button class="tb" id="bNoHl" type="button" title="형광펜 지우기">형광 지움</button>
   </div>
   <div class="grp">
-    <button class="tb" data-al="LEFT" type="button" title="왼쪽 정렬" aria-label="왼쪽 정렬" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h8M2 10h12M2 13.5h8"/></svg></button>
-    <button class="tb" data-al="CENTER" type="button" title="가운데 정렬" aria-label="가운데 정렬" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 3h12M4 6.5h8M2 10h12M4 13.5h8"/></svg></button>
-    <button class="tb" data-al="RIGHT" type="button" title="오른쪽 정렬" aria-label="오른쪽 정렬" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 3h12M6 6.5h8M2 10h12M6 13.5h8"/></svg></button>
-    <button class="tb" data-al="JUSTIFY" type="button" title="양쪽 정렬" aria-label="양쪽 정렬" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h12M2 10h12M2 13.5h12"/></svg></button>
+    <button class="tb" data-al="LEFT" type="button" title="왼쪽 정렬 (Ctrl+Shift+L)" aria-label="왼쪽 정렬" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h8M2 10h12M2 13.5h8"/></svg></button>
+    <button class="tb" data-al="CENTER" type="button" title="가운데 정렬 (Ctrl+Shift+C)" aria-label="가운데 정렬" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 3h12M4 6.5h8M2 10h12M4 13.5h8"/></svg></button>
+    <button class="tb" data-al="RIGHT" type="button" title="오른쪽 정렬 (Ctrl+Shift+R)" aria-label="오른쪽 정렬" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 3h12M6 6.5h8M2 10h12M6 13.5h8"/></svg></button>
+    <button class="tb" data-al="JUSTIFY" type="button" title="양쪽 정렬 (Ctrl+Shift+M)" aria-label="양쪽 정렬" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 6.5h12M2 10h12M2 13.5h12"/></svg></button>
     <select class="fld" id="ls" title="줄 간격" aria-label="줄 간격"><option value="">줄 간격</option><option>100</option><option>130</option><option>160</option><option>180</option><option>200</option><option>250</option><option>300</option></select>
-    <button class="tb" id="bOut" type="button" title="왼쪽 여백 줄이기">◁ 여백</button>
-    <button class="tb" id="bIn" type="button" title="왼쪽 여백 늘리기">여백 ▷</button>
+    <button class="tb" id="bOut" type="button" title="왼쪽 여백 줄이기 (Ctrl+Shift+E)">◁ 여백</button>
+    <button class="tb" id="bIn" type="button" title="왼쪽 여백 늘리기 (Ctrl+Shift+G)">여백 ▷</button>
   </div>
   <div class="grp">
-    <button class="tb" id="bTbl" type="button" title="표 넣기">표</button>
-    <button class="tb" id="bRowAdd" type="button" title="아래에 줄 추가">줄+</button>
+    <button class="tb" id="bTbl" type="button" title="표 넣기 (Ctrl+Alt+N, T)">표</button>
+    <button class="tb" id="bRowAdd" type="button" title="아래에 줄 추가 (표 안에서 Ctrl+Enter)">줄+</button>
     <button class="tb" id="bColAdd" type="button" title="오른쪽에 칸 추가">칸+</button>
-    <button class="tb" id="bRowDel" type="button" title="줄 지우기">줄−</button>
+    <button class="tb" id="bRowDel" type="button" title="줄 지우기 (표 안에서 Ctrl+BackSpace)">줄−</button>
     <button class="tb" id="bColDel" type="button" title="칸 지우기">칸−</button>
-    <button class="tb" id="bImg" type="button" title="그림 넣기">그림</button>
+    <button class="tb" id="bImg" type="button" title="그림 넣기 (Ctrl+Alt+N, I)">그림</button>
     <button class="tb" id="bPb" type="button" title="쪽 나누기 (Ctrl+Enter)">쪽 나눔</button>
   </div>
   <div class="grp">
-    <select class="fld" id="zoom" title="화면 배율" aria-label="화면 배율"><option value="fit">폭 맞춤</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select>
+    <select class="fld" id="zoom" title="화면 배율" aria-label="화면 배율"><option value="page">쪽 맞춤</option><option value="fit">폭 맞춤</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select>
+    <button class="tb" id="bKeys" type="button" title="단축키 보기 (F1)">단축키</button>
   </div>
 </div>
+<style>
+#chord{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:40;display:none;max-width:92vw;padding:9px 16px;border-radius:8px;background:var(--ink);color:var(--surface);font-size:13px;white-space:pre-wrap;outline:none}
+#chord.on{display:block}
+#keys{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0;width:min(920px,94vw);max-height:86vh}
+#keys::backdrop{background:rgba(10,15,25,.45)}
+#keys header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+#keys h2{margin:0;font-size:16px}#keys h3{margin:0 0 6px;font-size:14px}
+#keys>p{margin:12px 20px 0;color:var(--muted);font-size:13px}
+#keyList{columns:2 340px;column-gap:32px;padding:14px 20px 20px}
+#keyList section{margin-bottom:16px}
+#keyList dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;margin:0;font-size:13px}
+#keyList dd{margin:0;text-align:right;color:var(--muted)}
+@media print{#chord,#keys{display:none!important}}
+</style>
+<div id="chord" tabindex="-1" role="status"></div>
+<dialog id="keys" aria-label="단축키"><header><h2>단축키 (한글 2024 기준)</h2><button class="tb" id="keysX" type="button">닫기</button></header>
+<p>쉼표는 앞의 키를 눌렀다 뗀 뒤 다음 키를 누르라는 뜻입니다. 브라우저 탭에서는 Ctrl+N, Ctrl+T, Ctrl+Shift+T, Ctrl+Shift+W를 브라우저가 먼저 쓰므로 함께 적힌 다른 키를 쓰세요.</p>
+<div id="keyList"></div></dialog>
 <div id="tblpop" role="dialog" aria-label="표 넣기">
   <label>줄 <input class="fld" id="tRows" type="number" min="1" max="100" value="3"></label>
   <label>칸 <input class="fld" id="tCols" type="number" min="1" max="30" value="3"></label>
@@ -325,10 +344,10 @@ function lineHeightCss(type, v) {
 function buildDocCss() {
   let s = '';
   for (const [id, c] of D.cpr) {
-    const base = `font-family:${c.ff};font-size:${c.size}pt;color:${c.color};font-weight:${c.bold ? 'bold' : 'normal'};font-style:${c.italic ? 'italic' : 'normal'};`;
+    const base = `font-family:${c.ff};font-size:${c.size}pt;color:${c.color};font-weight:${c.bold ? 'bold' : 'normal'};font-style:${c.italic ? 'italic' : 'normal'};--sp:${c.spacing};letter-spacing:${c.spacing / 100}em;--va:${c.sup ? 'sup' : c.sub ? 'sub' : 'none'};`;
     const deco = [c.ul ? 'underline' : '', c.st ? 'line-through' : ''].join(' ').trim() || 'none';
     s += `.paper .d${id}{${base}}\n.paper .c${id}{${base}text-decoration:${deco};` +
-      (c.shade ? `background-color:${c.shade};` : '') + (c.spacing ? `letter-spacing:${c.spacing / 100}em;` : '') +
+      (c.shade ? `background-color:${c.shade};` : '') +
       (c.sup ? 'vertical-align:super;' : c.sub ? 'vertical-align:sub;' : '') + '}\n';
   }
   for (const [id, p] of D.ppr) {
@@ -549,7 +568,8 @@ function liveProps(el, stop) {
     if (t.includes('underline')) ul = true; if (t.includes('line-through')) st = true;
     if (!bg) { const b = c.backgroundColor; if (b && b !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(b)) bg = rgbHex(b); }
   }
-  return { ff: cs.fontFamily.replace(/\s*,\s*/g, ','), fs: Math.round(parseFloat(cs.fontSize) * 7.5) / 10, color: rgbHex(cs.color), b: (parseInt(cs.fontWeight) || 400) >= 600, i: cs.fontStyle !== 'normal', ul, st, bg };
+  return { ff: cs.fontFamily.replace(/\s*,\s*/g, ','), fs: Math.round(parseFloat(cs.fontSize) * 7.5) / 10, color: rgbHex(cs.color), b: (parseInt(cs.fontWeight) || 400) >= 600, i: cs.fontStyle !== 'normal', ul, st, bg,
+    sp: Math.round(parseFloat(cs.getPropertyValue('--sp')) || 0), sup: cs.getPropertyValue('--va').trim() === 'sup', sub: cs.getPropertyValue('--va').trim() === 'sub' };
 }
 let probeCache = null;
 function probe(id, page) {
@@ -582,7 +602,7 @@ function deriveCpr(base, live, exp) {
   const d = {};
   if (live.ff !== exp.ff) d.ff = firstFamily(live.ff);
   if (Math.abs(live.fs - exp.fs) > 0.04) d.fs = live.fs;
-  for (const k of ['color', 'b', 'i', 'ul', 'st', 'bg']) if (live[k] !== exp[k]) d[k] = live[k];
+  for (const k of ['color', 'b', 'i', 'ul', 'st', 'bg', 'sp', 'sup', 'sub']) if (live[k] !== exp[k]) d[k] = live[k];
   const keys = Object.keys(d); if (!keys.length) return base;
   const key = base + '|' + JSON.stringify(d);
   if (D.newCpr.has(key)) return D.newCpr.get(key);
@@ -607,6 +627,11 @@ function deriveCpr(base, live, exp) {
     let s = kid(el, 'strikeout'); if (!s) { s = mk('strikeout'); el.insertBefore(s, kid(el, 'outline') || kid(el, 'shadow')); }
     s.setAttribute('shape', d.st ? 'SOLID' : 'NONE'); s.setAttribute('color', d.st ? live.color : '#000000');
   }
+  if ('sp' in d) { let e = kid(el, 'spacing'); if (!e) { e = mk('spacing'); el.insertBefore(e, kid(el, 'relSz') || kid(el, 'offset') || kid(el, 'italic') || kid(el, 'bold') || anchor()); } for (const k of LANG_ATTR) e.setAttribute(k, d.sp); }
+  if ('sup' in d || 'sub' in d) {
+    for (const n of ['supscript', 'subscript']) { const e = kid(el, n); if (e) e.remove(); }
+    if (live.sup || live.sub) el.appendChild(mk(live.sup ? 'supscript' : 'subscript'));
+  }
   appendRef('charProperties', el);
   D.cpr.set(id, charProps(el)); D.newCpr.set(key, id);
   return id;
@@ -625,6 +650,8 @@ function pprFor(p) {
   if (p.dataset.al && p.dataset.al !== b.align) d.al = p.dataset.al;
   if (p.dataset.ls && !(b.lsType === 'PERCENT' && +p.dataset.ls === b.ls)) d.ls = +p.dataset.ls;
   if (p.dataset.ml !== undefined && Math.abs(+p.dataset.ml - b.left) > 0.01) d.ml = +p.dataset.ml;
+  if (p.dataset.mr !== undefined && Math.abs(+p.dataset.mr - b.right) > 0.01) d.mr = +p.dataset.mr;
+  if (p.dataset.ind !== undefined && Math.abs(+p.dataset.ind - b.indent) > 0.01) d.ind = +p.dataset.ind;
   if (!Object.keys(d).length) return String(base);
   const key = base + '|' + JSON.stringify(d);
   if (D.newPpr.has(key)) return D.newPpr.get(key);
@@ -632,7 +659,7 @@ function pprFor(p) {
   el.setAttribute('id', id);
   if ('al' in d) for (const a of desc(el, 'align')) a.setAttribute('horizontal', d.al);
   if ('ls' in d) for (const l of desc(el, 'lineSpacing')) { l.setAttribute('type', 'PERCENT'); l.setAttribute('value', d.ls); l.setAttribute('unit', 'HWPUNIT'); }
-  if ('ml' in d) for (const m of desc(el, 'margin')) { const f = m.parentNode.localName === 'case' ? 100 : 200; const l = kid(m, 'left'); if (l) l.setAttribute('value', Math.round(d.ml * f)); }
+  for (const [k, n] of [['ml', 'left'], ['mr', 'right'], ['ind', 'intent']]) if (k in d) for (const m of desc(el, 'margin')) { const f = m.parentNode.localName === 'case' ? 100 : 200; const l = kid(m, n); if (l) l.setAttribute('value', Math.round(d[k] * f)); }
   appendRef('paraProperties', el);
   D.ppr.set(id, paraProps(el)); D.newPpr.set(key, id);
   return id;
@@ -1231,17 +1258,20 @@ const cmdStrike = () => fmt((w, want) => decorate(w, 'st', want), 'st');
 const cmdColor = c => fmt(w => { w.style.color = c; });
 const cmdHl = c => fmt(w => { chainOf(w).forEach(e => { e.style.backgroundColor = 'transparent'; }); if (c) w.style.backgroundColor = c; });
 const cmdFont = name => fmt(w => { w.style.fontFamily = q(name) + ',' + fontFallback(name); });
-const cmdSize = pt => { pt = Math.round(parseFloat(pt) * 10) / 10; if (!(pt >= 1 && pt <= 400)) return; fmt(w => { w.style.fontSize = pt + 'pt'; }); };
+const cmdSize = pt => { pt = Math.round(parseFloat(pt) * 10) / 10; if (!(pt >= 1 && pt <= 400)) return; fmt(w => { const sp = liveProps(w, paraOf(w)).sp; w.style.fontSize = pt + 'pt'; w.style.letterSpacing = (sp / 100) + 'em'; }); };
 
 /* ---------- 문단 서식 ---------- */
 function parasInRange() { const r = getRange(); if (!r) return []; const page = pageOf(r.commonAncestorContainer); if (!page) return []; return Array.from(page.querySelectorAll('p.hp')).filter(p => r.intersectsNode(p)); }
 const pprOf = p => D.ppr.get(String(p.dataset.ppr)) || D.ppr.get(firstKey(D.ppr));
-const cmdAlign = al => command(() => parasInRange().forEach(p => { p.dataset.al = al; p.style.textAlign = ALIGN_CSS[al]; p.style.textAlignLast = 'auto'; }));
+const cmdAlign = al => command(() => parasInRange().forEach(p => { p.dataset.al = al; p.style.textAlign = ALIGN_CSS[al]; p.style.textAlignLast = al === 'DISTRIBUTE' ? 'justify' : 'auto'; }));
 const cmdLs = v => command(() => parasInRange().forEach(p => { p.dataset.ls = v; p.style.lineHeight = String(v / 100); }));
-const cmdIndent = d => command(() => parasInRange().forEach(p => {
-  const b = pprOf(p), cur = p.dataset.ml !== undefined ? +p.dataset.ml : b.left, v = Math.max(0, Math.round((cur + d) * 10) / 10);
-  p.dataset.ml = v; p.style.marginLeft = (v + (b.indent < 0 ? -b.indent : 0)) + 'pt';
+const cmdMargins = (dl, dr, di) => command(() => parasInRange().forEach(p => {
+  const b = pprOf(p), get = (k, v) => p.dataset[k] !== undefined ? +p.dataset[k] : v, r1 = v => Math.round(v * 10) / 10;
+  const l = Math.max(0, r1(get('ml', b.left) + dl)), r = Math.max(0, r1(get('mr', b.right) + dr)), i = r1(get('ind', b.indent) + di);
+  if (dl) p.dataset.ml = l; if (dr) p.dataset.mr = r; if (di) p.dataset.ind = i;
+  p.style.marginLeft = (l + (i < 0 ? -i : 0)) + 'pt'; p.style.marginRight = r + 'pt'; p.style.textIndent = i + 'pt';
 }));
+const cmdIndent = d => cmdMargins(d, 0, 0);
 
 /* ---------- 표 ---------- */
 function curCell() { const r = getRange(); const e = r ? elOf(r.startContainer) : null; return e ? e.closest('.paper td') : null; }
@@ -1412,6 +1442,7 @@ function applyZoom() {
   const v = $('zoom').value, pg = pagesOf(); if (!pg.length) return;
   let z = parseFloat(v);
   if (v === 'fit') { const w = parseFloat(pg[0].style.width) || 794; z = Math.max(0.3, Math.min(2, (desk.clientWidth - 34) / w)); }
+  if (v === 'page') { const st = pg[0].style; z = Math.max(0.2, Math.min(2, (desk.clientWidth - 34) / (parseFloat(st.width) || 794), (desk.clientHeight - 44) / (parseFloat(st.minHeight) || 1123))); }
   pg.forEach(p => { p.style.zoom = z; });
 }
 
@@ -1510,7 +1541,7 @@ $('bImg').onclick = () => $('imgfile').click();
 $('imgfile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; insertImage(f); };
 $('bPb').onclick = cmdPageBreak;
 $('zoom').onchange = applyZoom;
-window.addEventListener('resize', () => { if ($('zoom').value === 'fit') applyZoom(); });
+window.addEventListener('resize', () => { if (/^(fit|page)$/.test($('zoom').value)) applyZoom(); });
 $('noteX').onclick = () => $('note').classList.remove('on');
 
 host.addEventListener('compositionstart', () => { composing = true; });
@@ -1543,13 +1574,7 @@ host.addEventListener('paste', e => {
 });
 host.addEventListener('keydown', e => {
   if (e.isComposing) return;
-  const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
-  if (mod && !e.altKey) {
-    if (k === 'b') { e.preventDefault(); cmdBold(); } else if (k === 'i') { e.preventDefault(); cmdItalic(); } else if (k === 'u') { e.preventDefault(); cmdUnder(); }
-    else if (k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); } else if (k === 'y') { e.preventDefault(); redo(); }
-    else if (e.key === 'Enter') { e.preventDefault(); cmdPageBreak(); }
-    return;
-  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'Tab') {
     e.preventDefault();
     const td = curCell();
@@ -1558,11 +1583,179 @@ host.addEventListener('keydown', e => {
   }
 });
 document.addEventListener('keydown', e => {
-  const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
-  if (mod && k === 's') { e.preventDefault(); saveDoc(); }
-  else if (mod && k === 'o') { e.preventDefault(); $('bOpen').click(); }
-  else if (e.key === 'Escape') { $('tblpop').classList.remove('on'); if ($('modal').classList.contains('on')) $('mNo').click(); }
+  if (e.key === 'Escape') { $('tblpop').classList.remove('on'); if ($('modal').classList.contains('on')) $('mNo').click(); }
 });
+/* ---------- 한글 2024 단축키 ---------- */
+const eachLive = fn => fmt(w => fn(w, liveProps(w, paraOf(w))));
+const setSp = (w, v) => { w.style.setProperty('--sp', v); w.style.letterSpacing = (v / 100) + 'em'; };
+const setVa = (w, v) => { chainOf(w).forEach(e => { e.style.verticalAlign = 'baseline'; }); w.style.setProperty('--va', v); w.style.verticalAlign = v === 'sup' ? 'super' : v === 'sub' ? 'sub' : 'baseline'; };
+const cmdGrow = d => eachLive((w, l) => { w.style.fontSize = Math.max(1, Math.min(400, Math.round((l.fs + d) * 10) / 10)) + 'pt'; setSp(w, l.sp); });
+const cmdSpacing = d => eachLive((w, l) => setSp(w, Math.max(-50, Math.min(50, l.sp + d))));
+const cmdVa = v => fmt((w, want) => setVa(w, want ? v : 'none'), v);
+const cmdPlain = () => fmt(w => { w.style.fontWeight = 'normal'; w.style.fontStyle = 'normal'; chainOf(w).forEach(e => { e.style.textDecoration = 'none'; }); setVa(w, 'none'); });
+function cmdFontStep(d) { const o = Array.from($('font').options), i = o.findIndex(x => x.value === $('font').value); cmdFont(o[(i + d + o.length) % o.length].value); }
+const cmdLsStep = d => command(() => parasInRange().forEach(p => {
+  const b = pprOf(p), cur = p.dataset.ls ? +p.dataset.ls : (b.lsType === 'PERCENT' ? b.ls : 160), v = Math.max(50, Math.min(500, cur + d));
+  p.dataset.ls = v; p.style.lineHeight = String(v / 100);
+}));
+let shape = null;
+function cmdShape() {
+  const r = getRange(); if (!r) return;
+  if (r.collapsed) { const p = paraOf(r.startContainer); if (!p) return; shape = liveProps(elOf(r.startContainer), p); setMsg('글자 모양을 복사했습니다. 적용할 글자를 선택하고 Alt+C를 누르세요.'); return; }
+  if (!shape) { setMsg('먼저 본뜰 글자에 커서를 두고 Alt+C를 눌러 주세요.', true); return; }
+  const s = shape;
+  fmt(w => {
+    w.style.fontFamily = s.ff; w.style.fontSize = s.fs + 'pt'; w.style.color = s.color; w.style.fontWeight = s.b ? 'bold' : 'normal'; w.style.fontStyle = s.i ? 'italic' : 'normal';
+    chainOf(w).forEach(e => { e.style.textDecoration = 'none'; e.style.backgroundColor = 'transparent'; });
+    w.style.textDecoration = [s.ul ? 'underline' : '', s.st ? 'line-through' : ''].join(' ').trim() || 'none';
+    if (s.bg) w.style.backgroundColor = s.bg;
+    setSp(w, s.sp); setVa(w, s.sup ? 'sup' : s.sub ? 'sub' : 'none');
+  });
+}
+function cmdDelete() { const r = getRange(); if (r && !r.collapsed) command(() => document.execCommand('delete')); }
+function cmdDelWord() { command(() => { const s = getSelection(); if (s.isCollapsed) s.modify('extend', 'forward', 'word'); if (!s.isCollapsed) document.execCommand('delete'); }); }
+function cmdDelLine(tail) {
+  command(() => {
+    const s = getSelection(), p = paraOf(s.focusNode); if (!p) return;
+    s.collapse(s.focusNode, s.focusOffset);
+    if (!tail) s.modify('move', 'backward', 'lineboundary');
+    s.modify('extend', 'forward', 'lineboundary');
+    if (!s.isCollapsed && paraOf(s.anchorNode) === p && paraOf(s.focusNode) === p) document.execCommand('delete');
+    const n = p.nextElementSibling;
+    if (!tail && p.isConnected && n && n.matches('p.hp') && !p.textContent.replace(/\u200b/g, '') && !p.querySelector('img,.atom')) { p.remove(); setCaret(n, 0); }
+  });
+}
+function cmdParaEdge(end) {
+  const p = paraOf(getSelection().focusNode); if (!p) return;
+  if (!end) { setCaret(p, 0); return; }
+  const l = p.lastChild; setCaret(p, p.childNodes.length - (l && l.nodeName === 'BR' ? 1 : 0));
+}
+function cmdMovePara(d) {
+  const ps = parasInRange(); if (!ps.length) return;
+  const a = ps[0], z = ps[ps.length - 1]; if (a.parentNode !== z.parentNode) return;
+  const sib = d < 0 ? a.previousElementSibling : z.nextElementSibling;
+  if (!sib || sib.dataset.eph) return;
+  command(() => { if (d < 0) z.after(sib); else a.before(sib); });
+}
+function cmdCell(dr, dc) {
+  const td = curCell(); if (!td) return;
+  const g = tableGrid(td.closest('table')), o = posOf(g, td); if (!o) return;
+  const r = dr > 0 ? o.r + o.rs : o.r + dr, c = dc > 0 ? o.c + o.cs : o.c + dc, n = g.grid[r] && g.grid[r][c], p = n && n.querySelector('p.hp');
+  if (p) setCaret(p, 0);
+}
+const setZoom = v => { $('zoom').value = v; applyZoom(); };
+function zoomStep(d) {
+  const cur = parseFloat(pagesOf()[0].style.zoom) || 1, l = [0.75, 1, 1.25, 1.5], n = d > 0 ? l.find(x => x > cur + 0.01) : l.slice().reverse().find(x => x < cur - 0.01);
+  if (n) setZoom(String(n));
+}
+async function saveAs() {
+  if (!D) return; if (!window.showSaveFilePicker || window.claude) return saveDoc();
+  try {
+    commit();
+    const h = await window.showSaveFilePicker({ suggestedName: (D.name || '문서').replace(/[\\/:*?"<>|]/g, '_') + '.hwpx', types: [{ description: '한글 문서', accept: { 'application/hwp+zip': ['.hwpx'] } }] });
+    const w = await h.createWritable(); await w.write(await buildHwpx(pagesOf())); await w.close();
+    D.name = h.name.replace(/\.hwpx$/i, ''); $('fname').textContent = D.name + '.hwpx'; dirty = false; setMsg(`${h.name} 파일로 저장했습니다.`);
+  } catch (e) { if (e && e.name === 'AbortError') { setMsg('저장을 취소했습니다.'); return; } console.error(e); setMsg('저장하지 못했습니다: ' + (e && e.message ? e.message : e), true); }
+}
+const inCell = fn => () => { if (!curCell()) return false; fn(); };   // false를 돌려주면 브라우저 기본 동작에 맡긴다
+const click = id => () => $(id).click();
+
+// [설명, 키 목록, 실행 함수, 'g'면 본문 밖에서도 동작]. 키는 이벤트의 물리 키(code) 기준이라 한글 입력 상태에서도 같다.
+const KEYS = [
+  ['파일'],
+  ['새 문서', ['Alt+N'], click('bNew'), 'g'], ['불러오기', ['Alt+O', 'Ctrl+O'], click('bOpen'), 'g'],
+  ['저장하기', ['Alt+S', 'Ctrl+S'], () => { saveDoc(); }, 'g'], ['다른 이름으로 저장하기', ['Alt+V'], () => { saveAs(); }, 'g'],
+  ['인쇄', ['Alt+P', 'Ctrl+P'], click('bPrint'), 'g'], ['단축키 보기', ['F1'], () => showKeys(), 'g'],
+  ['편집'],
+  ['되돌리기', ['Ctrl+Z'], () => undo()], ['다시 실행', ['Ctrl+Shift+Z'], () => redo()], ['모양 복사 / 붙이기', ['Alt+C'], cmdShape],
+  ['지우기', ['Ctrl+E'], cmdDelete], ['한 단어 지우기', ['Ctrl+Delete', 'Ctrl+T'], cmdDelWord],
+  ['한 줄 지우기', ['Ctrl+Y'], () => cmdDelLine(false)], ['줄 뒤 지우기', ['Alt+Y'], () => cmdDelLine(true)],
+  ['문단 처음으로', ['Alt+Home'], () => cmdParaEdge(false)], ['문단 끝으로', ['Alt+End'], () => cmdParaEdge(true)],
+  ['문단 위로 이동', ['Alt+Shift+↑'], () => cmdMovePara(-1)], ['문단 아래로 이동', ['Alt+Shift+↓'], () => cmdMovePara(1)],
+  ['글자 모양'],
+  ['글꼴 칸으로 이동', ['Alt+L'], () => $('font').focus()],
+  ['진하게', ['Ctrl+B', 'Alt+Shift+B'], cmdBold], ['기울임', ['Ctrl+I', 'Alt+Shift+I'], cmdItalic], ['밑줄', ['Ctrl+U', 'Alt+Shift+U'], cmdUnder],
+  ['위 첨자', ['Alt+Shift+P'], () => cmdVa('sup')], ['아래 첨자', ['Alt+Shift+S'], () => cmdVa('sub')], ['보통 모양', ['Alt+Shift+C'], cmdPlain],
+  ['글씨 크게', ['Ctrl+]', 'Alt+Shift+E'], () => cmdGrow(1)], ['글씨 작게', ['Ctrl+[', 'Alt+Shift+R'], () => cmdGrow(-1)],
+  ['자간 넓게', ['Alt+Shift+W'], () => cmdSpacing(1)], ['자간 좁게', ['Alt+Shift+N'], () => cmdSpacing(-1)],
+  ['다음 글꼴', ['Alt+Shift+F'], () => cmdFontStep(1)], ['이전 글꼴', ['Alt+Shift+G'], () => cmdFontStep(-1)],
+  ['글자색 검정', ['Ctrl+M,K'], () => cmdColor('#000000')], ['글자색 빨강', ['Ctrl+M,R'], () => cmdColor('#FF0000')], ['글자색 파랑', ['Ctrl+M,B'], () => cmdColor('#0000FF')],
+  ['글자색 자주', ['Ctrl+M,D'], () => cmdColor('#800080')], ['글자색 초록', ['Ctrl+M,G'], () => cmdColor('#008000')], ['글자색 노랑', ['Ctrl+M,Y'], () => cmdColor('#FFFF00')],
+  ['글자색 청록', ['Ctrl+M,C'], () => cmdColor('#008080')], ['글자색 흰색', ['Ctrl+M,W'], () => cmdColor('#FFFFFF')],
+  ['문단 모양'],
+  ['줄 간격 칸으로 이동', ['Alt+T'], () => $('ls').focus()],
+  ['양쪽 정렬', ['Ctrl+Shift+M'], () => cmdAlign('JUSTIFY')], ['왼쪽 정렬', ['Ctrl+Shift+L'], () => cmdAlign('LEFT')], ['오른쪽 정렬', ['Ctrl+Shift+R'], () => cmdAlign('RIGHT')],
+  ['가운데 정렬', ['Ctrl+Shift+C'], () => cmdAlign('CENTER')], ['배분 정렬', ['Ctrl+Shift+T', 'Ctrl+Alt+Shift+T'], () => cmdAlign('DISTRIBUTE')],
+  ['줄 간격 넓게', ['Alt+Shift+Z', 'Ctrl+Shift+W'], () => cmdLsStep(10)], ['줄 간격 좁게', ['Alt+Shift+A', 'Ctrl+Shift+Q'], () => cmdLsStep(-10)],
+  ['왼쪽 여백 줄이기', ['Ctrl+Shift+E', 'Ctrl+Alt+F5'], () => cmdMargins(-10, 0, 0)], ['왼쪽 여백 늘이기', ['Ctrl+Shift+G', 'Ctrl+Alt+F6'], () => cmdMargins(10, 0, 0)],
+  ['오른쪽 여백 늘이기', ['Ctrl+Shift+D', 'Ctrl+Alt+F7'], () => cmdMargins(0, 10, 0)], ['오른쪽 여백 줄이기', ['Ctrl+Shift+F', 'Ctrl+Alt+F8'], () => cmdMargins(0, -10, 0)],
+  ['양쪽 여백 줄이기', ['Ctrl+F7'], () => cmdMargins(-10, -10, 0)], ['양쪽 여백 늘이기', ['Ctrl+F8'], () => cmdMargins(10, 10, 0)],
+  ['첫 줄 내어쓰기', ['Ctrl+Shift+O', 'Ctrl+F5'], () => cmdMargins(0, 0, -10)], ['첫 줄 들여쓰기', ['Ctrl+Shift+I', 'Ctrl+F6'], () => cmdMargins(0, 0, 10)],
+  ['입력 · 쪽'],
+  ['표 만들기', ['Ctrl+N,T', 'Ctrl+Alt+N,T'], () => { $('tblpop').classList.remove('on'); $('bTbl').click(); $('tRows').focus(); $('tRows').select(); }],
+  ['그림 넣기', ['Ctrl+N,I', 'Ctrl+Alt+N,I'], click('bImg')],
+  ['쪽 나누기', ['Ctrl+Enter', 'Ctrl+J'], e => { if (curCell() && e && e.code !== 'KeyJ') tableCmd('rowAdd'); else cmdPageBreak(); }],
+  ['표 안에서'],
+  ['줄 추가하기', ['Ctrl+Enter', 'Alt+Insert,↓'], () => tableCmd('rowAdd')], ['칸 추가하기', ['Alt+Insert,→'], () => tableCmd('colAdd')],
+  ['줄 지우기', ['Ctrl+BackSpace', 'Alt+Delete,↓'], inCell(() => tableCmd('rowDel'))], ['칸 지우기', ['Alt+Delete,→'], () => tableCmd('colDel')],
+  ['왼쪽 셀로', ['Alt+←'], () => cmdCell(0, -1)], ['오른쪽 셀로', ['Alt+→'], () => cmdCell(0, 1)], ['위쪽 셀로', ['Alt+↑'], () => cmdCell(-1, 0)], ['아래쪽 셀로', ['Alt+↓'], () => cmdCell(1, 0)],
+  ['보기'],
+  ['쪽 맞춤', ['Ctrl+G,P'], () => setZoom('page')], ['폭 맞춤', ['Ctrl+G,W'], () => setZoom('fit')], ['100%', ['Ctrl+G,Q'], () => setZoom('1')],
+  ['화면 확대', ['Shift+Num+'], () => zoomStep(1)], ['화면 축소', ['Shift+Num-'], () => zoomStep(-1)]
+];
+const keyMap = new Map(), chords = new Map();
+for (const [name, keys, run, g] of KEYS) for (const k of keys || []) {
+  const [a, b] = k.split(',');
+  if (b) { if (!chords.has(a)) chords.set(a, new Map()); chords.get(a).set(b, { name, run }); }
+  else if (!keyMap.has(a)) keyMap.set(a, { name, run, g });
+}
+const CODE = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', BracketLeft: '[', BracketRight: ']', Backspace: 'BackSpace', NumpadEnter: 'Enter', NumpadAdd: 'Num+', NumpadSubtract: 'Num-' };
+const codeName = e => CODE[e.code] || e.code.replace(/^(Key|Digit)/, '');
+const comboOf = e => (e.ctrlKey || e.metaKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + (e.shiftKey ? 'Shift+' : '') + codeName(e);
+
+// 두 번 누르는 키: 둘째 키가 한글로 입력되지 않도록 초점을 본문 밖 안내 상자로 잠시 옮긴다.
+let chord = null;
+function openChord(prefix) {
+  const r = getRange(); chord = { map: chords.get(prefix), range: r && r.cloneRange() };
+  $('chord').textContent = prefix + '  다음 키:  ' + Array.from(chord.map, ([k, v]) => k + ' ' + v.name.replace('글자색 ', '')).join('   ');
+  $('chord').classList.add('on'); $('chord').focus({ preventScroll: true });
+}
+function refocus(r) { const pg = r && pageOf(r.startContainer); if (!pg) return; pg.focus({ preventScroll: true }); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function closeChord() { const c = chord; chord = null; $('chord').classList.remove('on'); if (c) refocus(c.range); return c; }
+$('chord').addEventListener('keydown', e => {
+  if (!chord || /^(Control|Alt|Shift|Meta)/.test(e.key)) return;
+  e.preventDefault(); e.stopPropagation();
+  const hit = chord.map.get(codeName(e)); closeChord(); if (hit) hit.run(e);
+});
+$('chord').addEventListener('blur', () => { if (chord) { chord = null; $('chord').classList.remove('on'); } });
+
+function showKeys() {
+  const box = $('keyList'); box.textContent = '';
+  const add = (tag, text, to) => { const n = document.createElement(tag); n.textContent = text; to.appendChild(n); return n; };
+  let dl = null;
+  for (const [name, keys] of KEYS) {
+    if (!keys) { const s = document.createElement('section'); add('h3', name, s); dl = document.createElement('dl'); s.appendChild(dl); box.appendChild(s); }
+    else { add('dt', name, dl); add('dd', keys.join(' / ').replace(/,/g, ', '), dl); }
+  }
+  $('keys').showModal();
+}
+$('bKeys').onclick = showKeys; $('keysX').onclick = () => $('keys').close();
+$('tblpop').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); $('tOk').click(); } });
+for (const id of ['font', 'ls']) $(id).addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') { const r = getRange(); if (r) { e.preventDefault(); refocus(r.cloneRange()); } } });
+
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || !e.code || $('modal').classList.contains('on') || $('keys').open) return;
+  const c = comboOf(e), inDoc = inHost(e.target), hit = keyMap.get(c), pre = chords.has(c);
+  if (!(hit && (hit.g || inDoc)) && !(pre && inDoc)) return;
+  const go = () => pre ? openChord(c) : hit.run(e);
+  if (e.isComposing) {                               // 조합 중인 글자를 먼저 확정한 뒤 실행한다
+    e.preventDefault(); if (document.activeElement) document.activeElement.blur();
+    const s = getSelection(), r = s.rangeCount ? s.getRangeAt(0).cloneRange() : null;
+    setTimeout(() => { if (inDoc) refocus(r); go(); }, 0); return;
+  }
+  if (go() !== false) e.preventDefault();
+});
+
 let dragN = 0;
 window.addEventListener('dragenter', e => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) { dragN++; desk.classList.add('drag'); e.preventDefault(); } });
 window.addEventListener('dragleave', () => { dragN = Math.max(0, dragN - 1); if (!dragN) desk.classList.remove('drag'); });
