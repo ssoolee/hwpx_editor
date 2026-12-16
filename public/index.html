@@ -91,6 +91,7 @@ button,select,input{font:inherit;color:inherit}
   </div>
   <div class="grp">
     <select class="fld" id="zoom" title="화면 배율" aria-label="화면 배율"><option value="page">쪽 맞춤</option><option value="fit">폭 맞춤</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select>
+    <button class="tb" id="bFind" type="button" title="찾기 (Ctrl+F), 찾아 바꾸기 (Ctrl+H)">찾기</button>
     <button class="tb" id="bKeys" type="button" title="단축키 보기 (F1)">단축키</button>
   </div>
 </div>
@@ -112,6 +113,26 @@ button,select,input{font:inherit;color:inherit}
 <dialog id="keys" aria-label="단축키"><header><h2>단축키 (한글 2024 기준)</h2><button class="tb" id="keysX" type="button">닫기</button></header>
 <p>쉼표는 앞의 키를 눌렀다 뗀 뒤 다음 키를 누르라는 뜻입니다. 브라우저 탭에서는 Ctrl+N, Ctrl+T, Ctrl+Shift+T, Ctrl+Shift+W를 브라우저가 먼저 쓰므로 함께 적힌 다른 키를 쓰세요.</p>
 <div id="keyList"></div></dialog>
+<style>
+#find{display:none;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:7px 12px;background:var(--surface);border-bottom:1px solid var(--line);font-size:13px}
+#find.on{display:flex}
+#find>div{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#find .fld{width:190px;margin-left:5px}
+#find .tb{border-color:var(--line)}
+#find #fX{margin-left:auto;border-color:transparent}
+#fCount{min-width:56px;color:var(--muted);font-variant-numeric:tabular-nums}
+#find:not(.rep) #fRow{display:none}
+@media screen{::highlight(find){background-color:#ffe58a;color:#000}::highlight(findcur){background-color:#ff9a3c;color:#000}}
+@media print{#find{display:none!important}}
+</style>
+<div id="find" role="search" aria-label="찾기와 바꾸기">
+  <div><label>찾을 내용<input class="fld" id="fWord" type="text" autocomplete="off" spellcheck="false"></label><span id="fCount" aria-live="polite"></span>
+    <button class="tb" id="fPrev" type="button" title="거꾸로 찾기 (Shift+Enter)">이전</button><button class="tb" id="fNext" type="button" title="다시 찾기 (Enter, Ctrl+L)">다음</button>
+    <label><input id="fCase" type="checkbox"> 대소문자 구분</label><button class="tb" id="fMode" type="button" aria-pressed="false" title="찾아 바꾸기 (Ctrl+H)">바꾸기 칸</button></div>
+  <div id="fRow"><label>바꿀 내용<input class="fld" id="fRep" type="text" autocomplete="off" spellcheck="false"></label>
+    <button class="tb" id="fOne" type="button" title="찾은 곳 바꾸기 (Enter)">바꾸기</button><button class="tb" id="fAll" type="button">모두 바꾸기</button></div>
+  <button class="tb" id="fX" type="button" aria-label="찾기 닫기" title="닫기 (Esc)">×</button>
+</div>
 <div id="tblpop" role="dialog" aria-label="표 넣기">
   <label>줄 <input class="fld" id="tRows" type="number" min="1" max="100" value="3"></label>
   <label>칸 <input class="fld" id="tCols" type="number" min="1" max="30" value="3"></label>
@@ -1185,7 +1206,7 @@ function commit() {
   if (hist.stack.length > 80) hist.stack.shift();
   hist.idx = hist.stack.length - 1;
 }
-function markEmpty() { pagesOf().forEach(pg => pg.classList.toggle('empty', pg.children.length <= 1 && !pg.textContent.replace(/\u200b/g, '') && !pg.querySelector('img,table,.atom'))); }
+function markEmpty() { findQueue(); pagesOf().forEach(pg => pg.classList.toggle('empty', pg.children.length <= 1 && !pg.textContent.replace(/\u200b/g, '') && !pg.querySelector('img,table,.atom'))); }
 function changed() { dirty = true; markEmpty(); clearTimeout(hist.timer); hist.timer = setTimeout(commit, 450); }
 function restoreState(s) { const pg = pagesOf(); s.html.forEach((h, i) => { if (pg[i]) pg[i].innerHTML = h; }); restoreCaret(s.caret); dirty = true; markEmpty(); updateToolbar(); }
 function undo() { commit(); if (hist.idx > 0) restoreState(hist.stack[--hist.idx]); }
@@ -1585,6 +1606,104 @@ host.addEventListener('keydown', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { $('tblpop').classList.remove('on'); if ($('modal').classList.contains('on')) $('mNo').click(); }
 });
+/* ---------- 찾기 · 바꾸기 ---------- */
+let findOrigin = null, findQueued = false;
+const canMark = typeof Highlight !== 'undefined' && !!CSS.highlights;
+function paraChars(p) {                              // 문단의 글자와 그 글자가 있는 텍스트 노드 위치
+  let text = ''; const at = [];
+  (function walk(n) {
+    for (const c of n.childNodes) {
+      if (c.nodeType === 3) { for (let i = 0; i < c.data.length; i++) { const ch = c.data[i]; if (ch === '\u200b') continue; text += ch === '\u00a0' ? ' ' : ch; at.push([c, i]); } }
+      else if (c.nodeType === 1) { if (c.tagName === 'BR') { text += '\n'; at.push(null); } else if (c.tagName === 'IMG' || c.classList.contains('atom')) { text += '\ufffc'; at.push(null); } else walk(c); }
+    }
+  })(p);
+  return { text, at };
+}
+function findAll() {
+  const word = $('fWord').value.replace(/\u00a0/g, ' '), out = []; if (!word || !D) return out;
+  const re = new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), $('fCase').checked ? 'g' : 'gi');
+  for (const p of host.querySelectorAll('.paper p.hp')) { const { text, at } = paraChars(p); for (const m of text.matchAll(re)) out.push({ p, at: at.slice(m.index, m.index + m[0].length) }); }
+  return out;
+}
+function matchRange(m) { const r = document.createRange(), a = m.at[0], z = m.at[m.at.length - 1]; r.setStart(a[0], a[1]); r.setEnd(z[0], z[1] + 1); return r; }
+const atRange = (r, x) => !!x && r.startContainer === x.startContainer && r.startOffset === x.startOffset && r.endContainer === x.endContainer && r.endOffset === x.endOffset;
+function findPaint(ms) {
+  if (canMark) { CSS.highlights.delete('find'); CSS.highlights.delete('findcur'); }
+  if (!$('find').classList.contains('on')) return;
+  ms = ms || findAll(); const rs = ms.map(matchRange), i = rs.findIndex(r => atRange(r, savedRange));
+  $('fCount').textContent = !$('fWord').value ? '' : !rs.length ? '없음' : i < 0 ? rs.length + '개' : `${i + 1} / ${rs.length}`;
+  if (!canMark || !rs.length) return;
+  CSS.highlights.set('find', new Highlight(...rs));
+  if (i >= 0) { const h = new Highlight(rs[i]); h.priority = 1; CSS.highlights.set('findcur', h); }
+}
+function findQueue() { if (!findQueued && $('find').classList.contains('on')) { findQueued = true; requestAnimationFrame(() => { findQueued = false; findPaint(); }); } }
+function findShow(r) {
+  savedRange = r.cloneRange();
+  if (!$('find').contains(document.activeElement)) refocus(r);
+  const b = r.getBoundingClientRect(), v = desk.getBoundingClientRect();
+  if (b.top < v.top + 20 || b.bottom > v.bottom - 20) desk.scrollTop += b.top - v.top - v.height / 3;
+  if (b.left < v.left || b.right > v.right) desk.scrollLeft += b.left - v.left - v.width / 3;
+}
+// dir: 1 다음, -1 이전. from이 있으면 그 위치부터(그 자리 포함) 찾는다.
+function findGo(dir, from) {
+  if (!$('fWord').value) { openFind(false); return false; }
+  const ms = findAll(), rs = ms.map(matchRange);
+  if (!rs.length) { findPaint(ms); setMsg(`'${$('fWord').value}'을(를) 찾을 수 없습니다.`, true); return false; }
+  const base = from || (savedRange && inHost(savedRange.startContainer) ? savedRange : null), here = !from && rs.findIndex(r => atRange(r, base));
+  let i;
+  if (!from && here >= 0) i = here + dir;
+  else if (!base) i = dir > 0 ? 0 : rs.length - 1;
+  else if (dir > 0) { i = rs.findIndex(r => r.compareBoundaryPoints(Range.START_TO_START, base) >= 0); if (i < 0) i = rs.length; }
+  else { i = rs.length - 1; while (i >= 0 && rs[i].compareBoundaryPoints(Range.START_TO_START, base) >= 0) i--; }
+  const wrapped = i < 0 || i >= rs.length; i = (i + rs.length) % rs.length;
+  findShow(rs[i]); findPaint(ms);
+  setMsg(wrapped && !from ? (dir > 0 ? '문서 끝까지 찾아 처음부터 다시 찾았습니다.' : '문서 처음까지 찾아 끝부터 다시 찾았습니다.') : `${rs.length}개 중 ${i + 1}번째`);
+  return true;
+}
+function replaceMatch(m, rep) {                      // 바꾼 글자는 찾은 낱말의 첫 글자 모양을 따른다
+  const segs = []; for (const [n, i] of m.at) { const l = segs[segs.length - 1]; if (l && l.n === n) l.e = i + 1; else segs.push({ n, s: i, e: i + 1 }); }
+  const live = matchRange(m);
+  segs.forEach((g, k) => { g.n.deleteData(g.s, g.e - g.s); if (!k && rep) g.n.insertData(g.s, rep); });
+  if (rep) { live.setStart(segs[0].n, segs[0].s + rep.length); live.collapse(true); }
+  for (const { n } of segs) { let e = n; while (e !== m.p && e.parentNode && (e.nodeType === 3 ? !e.data : !e.childNodes.length)) { const up = e.parentNode; e.remove(); e = up; } }
+  if (!m.p.textContent.replace(/\u200b/g, '') && !m.p.querySelector('br,img,.atom')) m.p.appendChild(document.createElement('br'));
+  live.collapse(false); return live;
+}
+function replaceOne() {
+  const m = findAll().find(x => atRange(matchRange(x), savedRange)); if (!m) { findGo(1); return; }
+  let after = null; command(() => { after = replaceMatch(m, $('fRep').value); });
+  if (after) { savedRange = after.cloneRange(); if (findAll().length) findGo(1); else { findPaint(); setMsg('바꾸었습니다. 더 찾을 내용이 없습니다.'); } }
+}
+function replaceAll() {
+  if (!$('fWord').value) { $('fWord').focus(); return; }
+  const ms = findAll(); if (!ms.length) { findPaint(ms); setMsg(`'${$('fWord').value}'을(를) 찾을 수 없습니다.`, true); return; }
+  const rep = $('fRep').value; command(() => { for (const m of ms.reverse()) replaceMatch(m, rep); });
+  findPaint(); setMsg(`${ms.length}개를 바꾸었습니다. 본문에서 Ctrl+Z를 누르면 되돌립니다.`);
+}
+function openFind(rep) {
+  const s = getSelection();
+  if (s.rangeCount && inHost(s.anchorNode)) {
+    savedRange = s.getRangeAt(0).cloneRange(); const t = s.toString().replace(/\u200b/g, '');
+    if (t.trim() && t.length <= 80 && !/[\r\n\t]/.test(t)) $('fWord').value = t;
+  }
+  findOrigin = savedRange && inHost(savedRange.startContainer) ? savedRange.cloneRange() : null;
+  if (rep !== undefined) $('find').classList.toggle('rep', rep);
+  press($('fMode'), $('find').classList.contains('rep'));
+  $('find').classList.add('on'); $('fWord').focus(); $('fWord').select(); findPaint();
+}
+function closeFind() { $('find').classList.remove('on'); findPaint(); const r = getRange(); if (r) refocus(r.cloneRange()); }
+$('bFind').onclick = () => $('find').classList.contains('on') ? closeFind() : openFind(false);
+$('fMode').onclick = () => openFind(!$('find').classList.contains('rep'));
+$('fNext').onclick = () => findGo(1); $('fPrev').onclick = () => findGo(-1); $('fOne').onclick = replaceOne; $('fAll').onclick = replaceAll; $('fX').onclick = closeFind;
+const findTyped = () => { if (!$('fWord').value) { findPaint(); setMsg(''); return; } let from = findOrigin; if (!from || !inHost(from.startContainer)) { from = document.createRange(); from.setStart(host, 0); } findGo(1, from); };
+$('fWord').oninput = findTyped; $('fCase').onchange = findTyped;
+$('find').addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeFind(); }
+  else if (e.key === 'Enter' && e.target.id === 'fWord') { e.preventDefault(); findGo(e.shiftKey ? -1 : 1); }
+  else if (e.key === 'Enter' && e.target.id === 'fRep') { e.preventDefault(); replaceOne(); }
+});
+
 /* ---------- 한글 2024 단축키 ---------- */
 const eachLive = fn => fmt(w => fn(w, liveProps(w, paraOf(w))));
 const setSp = (w, v) => { w.style.setProperty('--sp', v); w.style.letterSpacing = (v / 100) + 'em'; };
@@ -1670,6 +1789,8 @@ const KEYS = [
   ['되돌리기', ['Ctrl+Z'], () => undo()], ['다시 실행', ['Ctrl+Shift+Z'], () => redo()], ['모양 복사 / 붙이기', ['Alt+C'], cmdShape],
   ['지우기', ['Ctrl+E'], cmdDelete], ['한 단어 지우기', ['Ctrl+Delete', 'Ctrl+T'], cmdDelWord],
   ['한 줄 지우기', ['Ctrl+Y'], () => cmdDelLine(false)], ['줄 뒤 지우기', ['Alt+Y'], () => cmdDelLine(true)],
+  ['찾기', ['Ctrl+F', 'Ctrl+Q,F'], () => openFind(false), 'g'], ['찾아 바꾸기', ['Ctrl+H', 'Ctrl+F2', 'Ctrl+Q,A'], () => openFind(true), 'g'],
+  ['다시 찾기', ['Ctrl+L'], () => { findGo(1); }, 'g'], ['거꾸로 찾기', ['Ctrl+Q,L'], () => { findGo(-1); }],
   ['문단 처음으로', ['Alt+Home'], () => cmdParaEdge(false)], ['문단 끝으로', ['Alt+End'], () => cmdParaEdge(true)],
   ['문단 위로 이동', ['Alt+Shift+↑'], () => cmdMovePara(-1)], ['문단 아래로 이동', ['Alt+Shift+↓'], () => cmdMovePara(1)],
   ['글자 모양'],
