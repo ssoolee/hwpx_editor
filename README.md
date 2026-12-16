@@ -39,3 +39,7 @@ firebase deploy --only hosting
 - [js-cfb](https://github.com/SheetJS/js-cfb) 1.2.2: Apache-2.0
 
 한글과컴퓨터와 관련이 없는 개인 프로젝트입니다.
+
+## 라이선스
+
+[MIT](LICENSE). 내장 라이브러리에는 각각의 라이선스가 적용됩니다(`licenses/` 참고).
